@@ -10325,6 +10325,117 @@ public void TestValidJsonOverflowedExponent() {
 
     [Test]
     [Timeout(10001)]
+    public void TestNegativeZeroDuplicateKeys() {
+      // https://github.com/peteroupc/CBOR/issues/87
+      var options = new CBOREncodeOptions("allowduplicatekeys=0");
+      var bytes = new byte[] {
+        0xa2, 0xf9, 0x00, 0x00, 0x01, 0xf9, 0x80,
+        0x00, 0x02
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xf9, 0x00, 0x00, 0x01, 0xf9, 0x00, 0x00,
+        0x02
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xfa, 0, 0, 0x00, 0x00, 0x01, 0xfa, 0x80,
+        0, 0, 0x00, 0x02
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xfa, 0, 0, 0x00, 0x00, 0x01, 0xfa, 0x80,
+        0, 0, 0x00, 0x02
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xfb, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x01,
+        0xfb, 0x80, 0, 0, 0, 0, 0, 0, 0x00, 0x02,
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xfb, 0, 0, 0, 0, 0, 0, 0x00, 0x00, 0x01,
+        0xfb, 0x00, 0, 0, 0, 0, 0, 0, 0x00, 0x02,
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xf9, 0x00, 0x00, 0x01, 0xfa, 0x80, 0, 0,
+        0x00, 0x02
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+      bytes = new byte[] {
+        0xa2, 0xf9, 0x00, 0x00, 0x01, 0xfb, 0x80, 0, 0,
+        0, 0, 0, 0, 0x00, 0x02,
+      };
+      try {
+ CBORObject.DecodeFromBytes(bytes, options);
+ Assert.Fail("Should have failed");
+} catch (CBORException) {
+// NOTE: Intentionally empty
+} catch (Exception ex) {
+ Assert.Fail(ex.ToString());
+ throw new InvalidOperationException(String.Empty, ex);
+}
+    }
+
+    [Test]
+    [Timeout(10001)]
     public void TestRoundTripRegressions() {
       {
         var options = new

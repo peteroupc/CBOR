@@ -1493,6 +1493,62 @@ namespace PeterO.Cbor {
       return bits < unchecked(0x7ffL << 52);
     }
 
+    public static byte[] GetDoubleBytes64(long valueBits, int tagbyte) {
+      // Encode as double precision
+      return tagbyte != 0 ? new[] {
+        (byte)tagbyte, (byte)0xfb,
+        (byte)((valueBits >> 56) & 0xff), (byte)((valueBits >> 48) & 0xff),
+        (byte)((valueBits >> 40) & 0xff), (byte)((valueBits >> 32) & 0xff),
+        (byte)((valueBits >> 24) & 0xff), (byte)((valueBits >> 16) & 0xff),
+        (byte)((valueBits >> 8) & 0xff), (byte)(valueBits & 0xff),
+      } : new[] {
+   (byte)0xfb, (byte)((valueBits >> 56) & 0xff),
+   (byte)((valueBits >> 48) & 0xff), (byte)((valueBits >> 40) & 0xff),
+   (byte)((valueBits >> 32) & 0xff), (byte)((valueBits >> 24) & 0xff),
+   (byte)((valueBits >> 16) & 0xff), (byte)((valueBits >> 8) & 0xff),
+   (byte)(valueBits & 0xff),
+ };
+    }
+
+    public static byte[] GetDoubleBytes(long valueBits, int tagbyte) {
+      int bits = CBORUtilities.DoubleToHalfPrecisionIfSameValue(valueBits);
+      if (bits != -1) {
+        return tagbyte != 0 ? new[] {
+          (byte)tagbyte, (byte)0xf9,
+          (byte)((bits >> 8) & 0xff), (byte)(bits & 0xff),
+        } : new[] {
+   (byte)0xf9, (byte)((bits >> 8) & 0xff),
+   (byte)(bits & 0xff),
+ };
+      }
+      if (CBORUtilities.DoubleRetainsSameValueInSingle(valueBits)) {
+        bits = CBORUtilities.DoubleToRoundedSinglePrecision(valueBits);
+        return tagbyte != 0 ? new[] {
+          (byte)tagbyte, (byte)0xfa,
+          (byte)((bits >> 24) & 0xff), (byte)((bits >> 16) & 0xff),
+          (byte)((bits >> 8) & 0xff), (byte)(bits & 0xff),
+        } : new[] {
+   (byte)0xfa, (byte)((bits >> 24) & 0xff),
+   (byte)((bits >> 16) & 0xff), (byte)((bits >> 8) & 0xff),
+   (byte)(bits & 0xff),
+ };
+      }
+      return GetDoubleBytes64(valueBits, tagbyte);
+    }
+
+    public static int DoubleCompare(long a, long b) {
+      // Treats negative zero as positive zero: RFC 8949, section 5.6.1
+if (a == (1L << 63)) {
+  a = 0L;
+}
+if (b == (1L << 63)) {
+  b = 0L;
+}
+      return CBORUtilities.ByteArrayCompare(
+                GetDoubleBytes(a, 0),
+                GetDoubleBytes(b, 0));
+    }
+
     private static int RoundedShift(long mant, int shift) {
       long mask = (1L << shift) - 1;
       long half = 1L << (shift - 1);

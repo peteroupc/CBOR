@@ -4920,9 +4920,8 @@ namespace PeterO.Cbor {
             break;
           }
           case CBORObjectTypeDouble: {
-            cmp = CBORUtilities.ByteArrayCompare(
-                GetDoubleBytes(this.AsDoubleBits(), 0),
-                GetDoubleBytes(other.AsDoubleBits(), 0));
+            cmp = CBORUtilities.DoubleCompare(this.AsDoubleBits(),
+  other.AsDoubleBits());
             break;
           }
           default: throw new InvalidOperationException("Unexpected data " +
@@ -5030,49 +5029,6 @@ namespace PeterO.Cbor {
         return map.ContainsKey(ckey);
       }
       return false;
-    }
-
-    private static byte[] GetDoubleBytes64(long valueBits, int tagbyte) {
-      // Encode as double precision
-      return tagbyte != 0 ? new[] {
-        (byte)tagbyte, (byte)0xfb,
-        (byte)((valueBits >> 56) & 0xff), (byte)((valueBits >> 48) & 0xff),
-        (byte)((valueBits >> 40) & 0xff), (byte)((valueBits >> 32) & 0xff),
-        (byte)((valueBits >> 24) & 0xff), (byte)((valueBits >> 16) & 0xff),
-        (byte)((valueBits >> 8) & 0xff), (byte)(valueBits & 0xff),
-      } : new[] {
-   (byte)0xfb, (byte)((valueBits >> 56) & 0xff),
-   (byte)((valueBits >> 48) & 0xff), (byte)((valueBits >> 40) & 0xff),
-   (byte)((valueBits >> 32) & 0xff), (byte)((valueBits >> 24) & 0xff),
-   (byte)((valueBits >> 16) & 0xff), (byte)((valueBits >> 8) & 0xff),
-   (byte)(valueBits & 0xff),
- };
-    }
-
-    private static byte[] GetDoubleBytes(long valueBits, int tagbyte) {
-      int bits = CBORUtilities.DoubleToHalfPrecisionIfSameValue(valueBits);
-      if (bits != -1) {
-        return tagbyte != 0 ? new[] {
-          (byte)tagbyte, (byte)0xf9,
-          (byte)((bits >> 8) & 0xff), (byte)(bits & 0xff),
-        } : new[] {
-   (byte)0xf9, (byte)((bits >> 8) & 0xff),
-   (byte)(bits & 0xff),
- };
-      }
-      if (CBORUtilities.DoubleRetainsSameValueInSingle(valueBits)) {
-        bits = CBORUtilities.DoubleToRoundedSinglePrecision(valueBits);
-        return tagbyte != 0 ? new[] {
-          (byte)tagbyte, (byte)0xfa,
-          (byte)((bits >> 24) & 0xff), (byte)((bits >> 16) & 0xff),
-          (byte)((bits >> 8) & 0xff), (byte)(bits & 0xff),
-        } : new[] {
-   (byte)0xfa, (byte)((bits >> 24) & 0xff),
-   (byte)((bits >> 16) & 0xff), (byte)((bits >> 8) & 0xff),
-   (byte)(bits & 0xff),
- };
-      }
-      return GetDoubleBytes64(valueBits, tagbyte);
     }
 
     /// <summary>
@@ -5196,8 +5152,10 @@ namespace PeterO.Cbor {
           }
           case CBORObjectTypeDouble: {
             return options.Float64 ?
-              GetDoubleBytes64(this.AsDoubleBits(), tagbyte & 0xff) :
-              GetDoubleBytes(this.AsDoubleBits(), tagbyte & 0xff);
+              CBORUtilities.GetDoubleBytes64(this.AsDoubleBits(),
+ tagbyte &
+0xff) :
+              CBORUtilities.GetDoubleBytes(this.AsDoubleBits(), tagbyte & 0xff);
           }
           default:
             break;
@@ -5420,6 +5378,10 @@ namespace PeterO.Cbor {
               break;
             case CBORObjectTypeDouble:
               longValue = this.AsDoubleBits();
+              // treat negative zero as positive zero: RFC 8949, sec. 5.6.1
+              if (longValue == (1L << 63)) {
+                longValue = 0L;
+              }
               longValue |= longValue >> 32;
               itemHashCode = unchecked((int)longValue);
               break;
