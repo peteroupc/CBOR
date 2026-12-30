@@ -968,7 +968,7 @@ namespace PeterO.Cbor {
 
     /// <summary>Generates a CBOR object from an array of CBOR-encoded
     /// bytes, using the specified <c>CBOREncodeOptions</c>
-    /// object to
+    ///  object to
     /// control the decoding process.</summary>
     /// <param name='data'>A byte array in which a single CBOR object is
     /// encoded.</param>
@@ -999,7 +999,7 @@ namespace PeterO.Cbor {
     /// (bytes.Length == 0 || bytes[0]&lt;0x60 || bytes[0]&gt;0x7f) {throw new
     /// CBORException();} return CBORObject.DecodeFromBytes(bytes,
     /// CBOREncodeOptions.Default).AsString(); }</code>
-    /// .
+    ///  .
     /// </example>
     public static CBORObject DecodeFromBytes(
       byte[] data,
@@ -1185,13 +1185,13 @@ namespace PeterO.Cbor {
     /// <param name='t'>The type, class, or interface that this method's
     /// return value will belong to. To express a generic type in Java, see
     /// the example. <b>Note:</b>
-    /// For security reasons, an application
+    ///  For security reasons, an application
     /// should not base this parameter on user input or other externally
     /// supplied data. Whenever possible, this parameter should be either a
     /// type specially handled by this method (such as <c>int</c>
-    /// or
+    ///  or
     /// <c>String</c>
-    /// ) or a plain-old-data type (POCO or POJO type) within
+    ///  ) or a plain-old-data type (POCO or POJO type) within
     /// the control of the application. If the plain-old-data type
     /// references other data types, those types should likewise meet
     /// either criterion given earlier.</param>
@@ -1205,7 +1205,7 @@ namespace PeterO.Cbor {
     /// <example>
     /// <para>Java offers no easy way to express a generic type, at least
     /// none as easy as C#'s <c>typeof</c>
-    /// operator. The following example,
+    ///  operator. The following example,
     /// written in Java, is a way to specify that the return value will be
     /// an ArrayList of String objects.</para>
     /// <code>Type arrayListString = new ParameterizedType() { public Type[]
@@ -1221,7 +1221,7 @@ namespace PeterO.Cbor {
     /// <para>By comparison, the C# version is much shorter.</para>
     /// <code>var array = (List&lt;String&gt;)cborArray.ToObject(
     /// typeof(List&lt;String&gt;));</code>
-    /// .
+    ///  .
     /// </example>
     [RequiresUnreferencedCode("Do not use in AOT or reflection-free contexts.")]
     public object ToObject(Type t) {
@@ -1303,36 +1303,36 @@ namespace PeterO.Cbor {
     /// arbitrary type. The following cases are checked in the logical
     /// order given (rather than the strict order in which they are
     /// implemented by this library):</para>
-    /// <list><item>If the type is
+    ///  <list><item>If the type is
     /// <c>CBORObject</c>
-    /// , return this object.</item>
-    /// <item>If the
+    ///  , return this object.</item>
+    ///  <item>If the
     /// specified object is <c>CBORObject.Null</c>
-    /// (with or without tags),
+    ///  (with or without tags),
     /// returns <c>null</c>
-    /// .</item>
-    /// <item>If the object is of a type
+    ///  .</item>
+    ///  <item>If the object is of a type
     /// corresponding to a type converter mentioned in the <paramref
     /// name='mapper'/> parameter, that converter will be used to convert
     /// the CBOR object to an object of the specified type. Type converters
     /// can be used to override the default conversion behavior of almost
     /// any object.</item>
-    /// <item>If the type is <c>object</c>
-    /// , return this
+    ///  <item>If the type is <c>object</c>
+    ///  , return this
     /// object.</item>
-    /// <item>If the type is <c>char</c>
-    /// , converts
+    ///  <item>If the type is <c>char</c>
+    ///  , converts
     /// single-character CBOR text strings and CBOR integers from 0 through
     /// 65535 to a <c>char</c>
-    /// object and returns that <c>char</c>
+    ///  object and returns that <c>char</c>
     /// object.</item>
-    /// <item>If the type is <c>bool</c>
-    /// ( <c>boolean</c>
-    /// in
+    ///  <item>If the type is <c>bool</c>
+    ///  ( <c>boolean</c>
+    ///  in
     /// Java), returns the result of AsBoolean.</item>
-    /// <item>If the type is
+    ///  <item>If the type is
     /// <c>short</c>
-    /// , returns this number as a 16-bit signed integer after
+    ///  , returns this number as a 16-bit signed integer after
     /// converting its value to an integer by discarding its fractional
     /// part, and throws an exception if this object's value is infinity or
     /// a not-a-number value, or does not represent a number (currently
@@ -1341,8 +1341,8 @@ namespace PeterO.Cbor {
     /// discarding its fractional part, is less than -32768 or greater than
     /// 32767 (currently OverflowException, but may change in the next
     /// major version).</item>
-    /// <item>If the type is <c>long</c>
-    /// , returns
+    ///  <item>If the type is <c>long</c>
+    ///  , returns
     /// this number as a 64-bit signed integer after converting its value
     /// to an integer by discarding its fractional part, and throws an
     /// exception if this object's value is infinity or a not-a-number
@@ -1352,95 +1352,95 @@ namespace PeterO.Cbor {
     /// discarding its fractional part, is less than -2^63 or greater than
     /// 2^63-1 (currently OverflowException, but may change in the next
     /// major version).</item>
-    /// <item>If the type is <c>short</c>
-    /// , the same
+    ///  <item>If the type is <c>short</c>
+    ///  , the same
     /// rules as for <c>long</c>
-    /// are used, but the range is from -32768
+    ///  are used, but the range is from -32768
     /// through 32767 and the return type is <c>short</c>
-    /// .</item>
-    /// <item>If
+    ///  .</item>
+    ///  <item>If
     /// the type is <c>byte</c>
-    /// , the same rules as for <c>long</c>
-    /// are
+    ///  , the same rules as for <c>long</c>
+    ///  are
     /// used, but the range is from 0 through 255 and the return type is
     /// <c>byte</c>
-    /// .</item>
-    /// <item>If the type is <c>sbyte</c>
-    /// , the same
+    ///  .</item>
+    ///  <item>If the type is <c>sbyte</c>
+    ///  , the same
     /// rules as for <c>long</c>
-    /// are used, but the range is from -128
+    ///  are used, but the range is from -128
     /// through 127 and the return type is <c>sbyte</c>
-    /// .</item>
-    /// <item>If
+    ///  .</item>
+    ///  <item>If
     /// the type is <c>ushort</c>
-    /// , the same rules as for <c>long</c>
-    /// are
+    ///  , the same rules as for <c>long</c>
+    ///  are
     /// used, but the range is from 0 through 65535 and the return type is
     /// <c>ushort</c>
-    /// .</item>
-    /// <item>If the type is <c>uint</c>
-    /// , the same
+    ///  .</item>
+    ///  <item>If the type is <c>uint</c>
+    ///  , the same
     /// rules as for <c>long</c>
-    /// are used, but the range is from 0 through
+    ///  are used, but the range is from 0 through
     /// 2^31-1 and the return type is <c>uint</c>
-    /// .</item>
-    /// <item>If the
+    ///  .</item>
+    ///  <item>If the
     /// type is <c>ulong</c>
-    /// , the same rules as for <c>long</c>
-    /// are used,
+    ///  , the same rules as for <c>long</c>
+    ///  are used,
     /// but the range is from 0 through 2^63-1 and the return type is
     /// <c>ulong</c>
-    /// .</item>
-    /// <item>If the type is <c>int</c>
-    /// or a
+    ///  .</item>
+    ///  <item>If the type is <c>int</c>
+    ///  or a
     /// primitive floating-point type ( <c>float</c>
-    /// , <c>double</c>
-    /// , as
+    ///  , <c>double</c>
+    ///  , as
     /// well as <c>decimal</c>
-    /// in.NET), returns the result of the
+    ///  in.NET), returns the result of the
     /// corresponding As* method.</item>
-    /// <item>If the type is <c>String</c>
+    ///  <item>If the type is <c>String</c>
     /// , returns the result of AsString.</item>
-    /// <item>If the type is
+    ///  <item>If the type is
     /// <c>EFloat</c>
-    /// , <c>EDecimal</c>
-    /// , <c>EInteger</c>
-    /// , or
+    ///  , <c>EDecimal</c>
+    ///  , <c>EInteger</c>
+    ///  , or
     /// <c>ERational</c>
-    /// in the <a
+    ///  in the <a
     /// href='https://www.nuget.org/packages/PeterO.Numbers'><c>PeterO.Numbers</c>
     /// </a>
-    /// library (in .NET) or the <a
+    ///  library (in .NET) or the <a
     /// href='https://github.com/peteroupc/numbers-java'><c>com.github.peteroupc/numbers</c>
     /// </a>
-    /// artifact (in Java), or if the type is <c>BigInteger</c>
-    /// or
+    ///  artifact (in Java), or if the type is <c>BigInteger</c>
+    ///  or
     /// <c>BigDecimal</c>
-    /// in the Java version, converts the specified
+    ///  in the Java version, converts the specified
     /// object to a number of the corresponding type and throws an
     /// exception (currently InvalidOperationException) if the object does
     /// not represent a number (for this purpose, infinity and not-a-number
     /// values, but not <c>CBORObject.Null</c>
-    /// , are considered numbers).
+    ///  , are considered numbers).
     /// Currently, this is equivalent to the result of <c>AsEFloat()</c>
-    /// ,
+    ///  ,
     /// <c>AsEDecimal()</c>
-    /// , <c>AsEInteger</c>
-    /// , or <c>AsERational()</c>
-    /// ,
+    ///  , <c>AsEInteger</c>
+    ///  , or <c>AsERational()</c>
+    ///  ,
     /// respectively, but may change slightly in the next major version.
     /// Note that in the case of <c>EFloat</c>
-    /// , if this object represents
+    ///  , if this object represents
     /// a decimal number with a fractional part, the conversion may lose
     /// information depending on the number, and if the object is a
     /// rational number with a nonterminating binary expansion, the number
     /// returned is a binary floating-point number rounded to a high but
     /// limited precision. In the case of <c>EDecimal</c>
-    /// , if this object
+    ///  , if this object
     /// expresses a rational number with a nonterminating decimal
     /// expansion, returns a decimal number rounded to 34 digits of
     /// precision. In the case of <c>EInteger</c>
-    /// , if this CBOR object
+    ///  , if this CBOR object
     /// expresses a floating-point number, it is converted to an integer by
     /// discarding its fractional part, and if this CBOR object expresses a
     /// rational number, it is converted to an integer by dividing the
@@ -1450,38 +1450,38 @@ namespace PeterO.Cbor {
     /// this object expresses infinity or a not-a-number value.</item>
     /// <item>In the.NET version, if the type is a nullable (for example,
     /// <c>Nullable&lt;int&gt;</c>
-    /// or <c>int?</c>
-    /// , returns <c>null</c>
-    /// if
+    ///  or <c>int?</c>
+    ///  , returns <c>null</c>
+    ///  if
     /// this CBOR object is null, or this object's value converted to the
     /// nullable's underlying type, for example, <c>int</c>
-    /// .</item>
+    ///  .</item>
     /// <item>If the type is an enumeration ( <c>Enum</c>
-    /// ) type and this
+    ///  ) type and this
     /// CBOR object is a text string or an integer, returns the appropriate
     /// enumerated constant. (For example, if <c>MyEnum</c>
-    /// includes an
+    ///  includes an
     /// entry for <c>MyValue</c>
-    /// , this method will return
+    ///  , this method will return
     /// <c>MyEnum.MyValue</c>
-    /// if the CBOR object represents
+    ///  if the CBOR object represents
     /// <c>"MyValue"</c>
-    /// or the underlying value for <c>MyEnum.MyValue</c>
+    ///  or the underlying value for <c>MyEnum.MyValue</c>
     /// .) <b>Note:</b>
-    /// If an integer is converted to a.NET Enum constant,
+    ///  If an integer is converted to a.NET Enum constant,
     /// and that integer is shared by more than one constant of the same
     /// type, it is undefined which constant from among them is returned.
     /// (For example, if <c>MyEnum.Zero=0</c>
-    /// and <c>MyEnum.Null=0</c>
-    /// ,
+    ///  and <c>MyEnum.Null=0</c>
+    ///  ,
     /// converting 0 to <c>MyEnum</c>
-    /// may return either <c>MyEnum.Zero</c>
+    ///  may return either <c>MyEnum.Zero</c>
     /// or <c>MyEnum.Null</c>
-    /// .) As a result, .NET Enum types with
+    ///  .) As a result, .NET Enum types with
     /// constants that share an underlying value should not be passed to
     /// this method.</item>
-    /// <item>If the type is <c>byte[]</c>
-    /// (a
+    ///  <item>If the type is <c>byte[]</c>
+    ///  (a
     /// one-dimensional byte array) and this CBOR object is a byte string,
     /// returns a byte array which this CBOR byte string's data will be
     /// copied to. (This method can't be used to encode CBOR data to a byte
@@ -1489,29 +1489,29 @@ namespace PeterO.Cbor {
     /// <item>If the type is a one-dimensional or multidimensional array
     /// type and this CBOR object is an array, returns an array containing
     /// the items in this CBOR object.</item>
-    /// <item>If the type is List,
+    ///  <item>If the type is List,
     /// ReadOnlyCollection or the generic or nongeneric IList, ICollection,
     /// IEnumerable, IReadOnlyCollection, or IReadOnlyList (or ArrayList,
     /// List, Collection, or Iterable in Java), and if this CBOR object is
     /// an array, returns an object conforming to the type, class, or
     /// interface passed to this method, where the object will contain all
     /// items in this CBOR array.</item>
-    /// <item>If the type is Dictionary,
+    ///  <item>If the type is Dictionary,
     /// ReadOnlyDictionary or the generic or nongeneric IDictionary or
     /// IReadOnlyDictionary (or HashMap or Map in Java), and if this CBOR
     /// object is a map, returns an object conforming to the type, class,
     /// or interface passed to this method, where the object will contain
     /// all keys and values in this CBOR map.</item>
-    /// <item>If the type is
+    ///  <item>If the type is
     /// an enumeration constant ("enum"), and this CBOR object is an
     /// integer or text string, returns the enumeration constant with the
     /// specified number or name, respectively. (Enumeration constants made
     /// up of multiple enumeration constants, as allowed by .NET, can only
     /// be matched by number this way.)</item>
-    /// <item>If the type is
+    ///  <item>If the type is
     /// <c>DateTime</c>
-    /// (or <c>Date</c>
-    /// in Java) , returns a date/time
+    ///  (or <c>Date</c>
+    ///  in Java) , returns a date/time
     /// object if the CBOR object's outermost tag is 0 or 1. For tag 1,
     /// this method treats the CBOR object as a number of seconds since the
     /// start of 1970, which is based on the POSIX definition of "seconds
@@ -1525,38 +1525,38 @@ namespace PeterO.Cbor {
     /// digits long. For tag 1, CBOR objects that express infinity or
     /// not-a-number (NaN) are treated as invalid by this method. This
     /// default behavior for <c>DateTime</c>
-    /// and <c>Date</c>
-    /// can be changed
+    ///  and <c>Date</c>
+    ///  can be changed
     /// by passing a suitable CBORTypeMapper to this method, such as a
     /// CBORTypeMapper that registers a CBORDateConverter for
     /// <c>DateTime</c>
-    /// or <c>Date</c>
-    /// objects. See the examples.</item>
+    ///  or <c>Date</c>
+    ///  objects. See the examples.</item>
     /// <item>If the type is <c>Uri</c>
-    /// (or <c>URI</c>
-    /// in Java), returns a
+    ///  (or <c>URI</c>
+    ///  in Java), returns a
     /// URI object if possible.</item>
-    /// <item>If the type is <c>Guid</c>
-    /// (or
+    ///  <item>If the type is <c>Guid</c>
+    ///  (or
     /// <c>UUID</c>
-    /// in Java), returns a UUID object if possible.</item>
+    ///  in Java), returns a UUID object if possible.</item>
     /// <item>Plain-Old-Data deserialization: If the object is a type not
     /// specially handled above, the type includes a zero-parameter
     /// constructor (default or not), this CBOR object is a CBOR map, and
     /// the "mapper" parameter (if any) allows this type to be eligible for
     /// Plain-Old-Data deserialization, then this method checks the
     /// specified type for eligible setters as follows:</item>
-    /// <item>(*) In
+    ///  <item>(*) In
     /// the .NET version, eligible setters are the public, nonstatic
     /// setters of properties with a public, nonstatic getter. Eligible
     /// setters also include public, nonstatic, non- <c>const</c>
-    /// , non-
+    ///  , non-
     /// <c>readonly</c>
-    /// fields. If a class has two properties and/or fields
+    ///  fields. If a class has two properties and/or fields
     /// of the form "X" and "IsX", where "X" is any name, or has multiple
     /// properties and/or fields with the same name, those properties and
     /// fields are ignored.</item>
-    /// <item>(*) In the Java version, eligible
+    ///  <item>(*) In the Java version, eligible
     /// setters are public, nonstatic methods starting with "set" followed
     /// by a character other than a basic digit or lowercase letter, that
     /// is, other than "a" to "z" or "0" to "9", that take one parameter.
@@ -1570,7 +1570,7 @@ namespace PeterO.Cbor {
     /// setters. If a class has two or more otherwise eligible setters
     /// (methods and/or fields) with the same name, but different parameter
     /// type, they are not eligible setters.</item>
-    /// <item>Then, the method
+    ///  <item>Then, the method
     /// creates an object of the specified type and invokes each eligible
     /// setter with the corresponding value in the CBOR map, if any. Key
     /// names in the map are matched to eligible setters according to the
@@ -1579,18 +1579,18 @@ namespace PeterO.Cbor {
     /// not supported even if they contain eligible setters. For the Java
     /// version, the object creation may fail in the case of a nested
     /// nonstatic class.</item>
-    /// </list>
-    /// </summary>
+    ///  </list>
+    ///  </summary>
     /// <param name='t'>The type, class, or interface that this method's
     /// return value will belong to. To express a generic type in Java, see
     /// the example. <b>Note:</b>
-    /// For security reasons, an application
+    ///  For security reasons, an application
     /// should not base this parameter on user input or other externally
     /// supplied data. Whenever possible, this parameter should be either a
     /// type specially handled by this method, such as <c>int</c>
-    /// or
+    ///  or
     /// <c>String</c>
-    /// , or a plain-old-data type (POCO or POJO type) within
+    ///  , or a plain-old-data type (POCO or POJO type) within
     /// the control of the application. If the plain-old-data type
     /// references other data types, those types should likewise meet
     /// either criterion given earlier.</param>
@@ -1618,7 +1618,7 @@ namespace PeterO.Cbor {
     /// var obj = CBORObject.FromObject().ToObject&lt;DateTime&gt;(conv);</code>
     /// <para>Java offers no easy way to express a generic type, at least
     /// none as easy as C#'s <c>typeof</c>
-    /// operator. The following example,
+    ///  operator. The following example,
     /// written in Java, is a way to specify that the return value will be
     /// an ArrayList of String objects.</para>
     /// <code>Type arrayListString = new ParameterizedType() { public Type[]
@@ -1632,7 +1632,7 @@ namespace PeterO.Cbor {
     /// <para>By comparison, the C# version is much shorter.</para>
     /// <code>var array = (List&lt;String&gt;)cborArray.ToObject(
     /// typeof(List&lt;String&gt;));</code>
-    /// .
+    ///  .
     /// </example>
     [RequiresUnreferencedCode("Do not use in AOT or reflection-free contexts.")]
     public object ToObject(Type t, CBORTypeMapper mapper, PODOptions
@@ -2647,125 +2647,125 @@ namespace PeterO.Cbor {
     /// converted to CBOR objects. The following cases are checked in the
     /// logical order given (rather than the strict order in which they are
     /// implemented by this library):</para>
-    /// <list><item><c>null</c>
-    /// is
+    ///  <list><item><c>null</c>
+    ///  is
     /// converted to <c>CBORObject.Null</c>
-    /// .</item>
-    /// <item>A
+    ///  .</item>
+    ///  <item>A
     /// <c>CBORObject</c>
-    /// is returned as itself.</item>
-    /// <item>If the object
+    ///  is returned as itself.</item>
+    ///  <item>If the object
     /// is of a type corresponding to a type converter mentioned in the
     /// <paramref name='mapper'/> parameter, that converter will be used to
     /// convert the object to a CBOR object. Type converters can be used to
     /// override the default conversion behavior of almost any
     /// object.</item>
-    /// <item>A <c>char</c>
-    /// is converted to an integer (from
+    ///  <item>A <c>char</c>
+    ///  is converted to an integer (from
     /// 0 through 65535), and returns a CBOR object of that integer. (This
     /// is a change in version 4.0 from previous versions, which converted
     /// <c>char</c>
-    /// , except surrogate code points from 0xd800 through
+    ///  , except surrogate code points from 0xd800 through
     /// 0xdfff, into single-character text strings.)</item>
-    /// <item>A
+    ///  <item>A
     /// <c>bool</c>
-    /// ( <c>boolean</c>
-    /// in Java) is converted to
+    ///  ( <c>boolean</c>
+    ///  in Java) is converted to
     /// <c>CBORObject.True</c>
-    /// or <c>CBORObject.False</c>
-    /// .</item>
-    /// <item>A
+    ///  or <c>CBORObject.False</c>
+    ///  .</item>
+    ///  <item>A
     /// <c>byte</c>
-    /// is converted to a CBOR integer from 0 through
+    ///  is converted to a CBOR integer from 0 through
     /// 255.</item>
-    /// <item>A primitive integer type ( <c>int</c>
-    /// ,
+    ///  <item>A primitive integer type ( <c>int</c>
+    ///  ,
     /// <c>short</c>
-    /// , <c>long</c>
-    /// , as well as <c>sbyte</c>
-    /// ,
+    ///  , <c>long</c>
+    ///  , as well as <c>sbyte</c>
+    ///  ,
     /// <c>ushort</c>
-    /// , <c>uint</c>
-    /// , and <c>ulong</c>
-    /// in.NET) is converted
+    ///  , <c>uint</c>
+    ///  , and <c>ulong</c>
+    ///  in.NET) is converted
     /// to the corresponding CBOR integer.</item>
-    /// <item>A primitive
+    ///  <item>A primitive
     /// floating-point type ( <c>float</c>
-    /// , <c>double</c>
-    /// , as well as
+    ///  , <c>double</c>
+    ///  , as well as
     /// <c>decimal</c>
-    /// in.NET) is converted to the corresponding CBOR
+    ///  in.NET) is converted to the corresponding CBOR
     /// number.</item>
-    /// <item>A <c>String</c>
-    /// is converted to a CBOR text
+    ///  <item>A <c>String</c>
+    ///  is converted to a CBOR text
     /// string. To create a CBOR byte string object from <c>String</c>
-    /// ,
+    ///  ,
     /// see the example given in <see
     /// cref='PeterO.Cbor.CBORObject.FromObject(System.Byte[])'/>.</item>
     /// <item>In the.NET version, a nullable is converted to
     /// <c>CBORObject.Null</c>
-    /// if the nullable's value is <c>null</c>
-    /// , or
+    ///  if the nullable's value is <c>null</c>
+    ///  , or
     /// converted according to the nullable's underlying type, if that type
     /// is allowed for this method.</item>
-    /// <item>In the Java version, a
+    ///  <item>In the Java version, a
     /// number of type <c>BigInteger</c>
-    /// or <c>BigDecimal</c>
-    /// is converted
+    ///  or <c>BigDecimal</c>
+    ///  is converted
     /// to the corresponding CBOR number.</item>
-    /// <item>A number of type
+    ///  <item>A number of type
     /// <c>EDecimal</c>
-    /// , <c>EFloat</c>
-    /// , <c>EInteger</c>
-    /// , and
+    ///  , <c>EFloat</c>
+    ///  , <c>EInteger</c>
+    ///  , and
     /// <c>ERational</c>
-    /// in the <a
+    ///  in the <a
     /// href='https://www.nuget.org/packages/PeterO.Numbers'><c>PeterO.Numbers</c>
     /// </a>
-    /// library (in .NET) or the <a
+    ///  library (in .NET) or the <a
     /// href='https://github.com/peteroupc/numbers-java'><c>com.github.peteroupc/numbers</c>
     /// </a>
-    /// artifact (in Java) is converted to the corresponding CBOR
+    ///  artifact (in Java) is converted to the corresponding CBOR
     /// number.</item>
-    /// <item>An array other than <c>byte[]</c>
-    /// is converted
+    ///  <item>An array other than <c>byte[]</c>
+    ///  is converted
     /// to a CBOR array. In the.NET version, a multidimensional array is
     /// converted to an array of arrays.</item>
-    /// <item>A <c>byte[]</c>
+    ///  <item>A <c>byte[]</c>
     /// (1-dimensional byte array) is converted to a CBOR byte string; the
     /// byte array is copied to a new byte array in this process. (This
     /// method can't be used to decode CBOR data from a byte array; for
     /// that, use the <b>DecodeFromBytes</b>
-    /// method instead.)</item>
+    ///  method instead.)</item>
     /// <item>An object implementing IDictionary (Map in Java) is converted
     /// to a CBOR map containing the keys and values enumerated.</item>
     /// <item>An object implementing IEnumerable (Iterable in Java) is
     /// converted to a CBOR array containing the items enumerated.</item>
     /// <item>An enumeration ( <c>Enum</c>
-    /// ) object is converted to its
+    ///  ) object is converted to its
     /// <i>underlying value</i>
-    /// in the.NET version, or the result of its
+    ///  in the.NET version, or the result of its
     /// <c>ordinal()</c>
-    /// method in the Java version.</item>
-    /// <item>An object
+    ///  method in the Java version.</item>
+    ///  <item>An object
     /// of type <c>DateTime</c>
-    /// , <c>Uri</c>
-    /// , or <c>Guid</c>
-    /// ( <c>Date</c>
+    ///  , <c>Uri</c>
+    ///  , or <c>Guid</c>
+    ///  ( <c>Date</c>
     /// , <c>URI</c>
-    /// , or <c>UUID</c>
-    /// , respectively, in Java) will be
+    ///  , or <c>UUID</c>
+    ///  , respectively, in Java) will be
     /// converted to a tagged CBOR object of the appropriate kind. By
     /// default, <c>DateTime</c>
-    /// / <c>Date</c>
-    /// will be converted to a tag-0
+    ///  / <c>Date</c>
+    ///  will be converted to a tag-0
     /// string following the date format used in the Atom syndication
     /// format, but this behavior can be changed by passing a suitable
     /// CBORTypeMapper to this method, such as a CBORTypeMapper that
     /// registers a CBORDateConverter for <c>DateTime</c>
-    /// or <c>Date</c>
+    ///  or <c>Date</c>
     /// objects. See the examples.</item>
-    /// <item>If the object is a type not
+    ///  <item>If the object is a type not
     /// specially handled above, this method checks the <paramref
     /// name='obj'/> parameter for eligible getters as follows:</item>
     /// <item>(*) In the .NET version, eligible getters are the public,
@@ -2773,12 +2773,12 @@ namespace PeterO.Cbor {
     /// read-only properties in the case of a compiler-generated type or an
     /// F# type). Eligible getters also include public, nonstatic, non-
     /// <c>const</c>
-    /// , non- <c>readonly</c>
-    /// fields. If a class has two
+    ///  , non- <c>readonly</c>
+    ///  fields. If a class has two
     /// properties and/or fields of the form "X" and "IsX", where "X" is
     /// any name, or has multiple properties and/or fields with the same
     /// name, those properties and fields are ignored.</item>
-    /// <item>(*) In
+    ///  <item>(*) In
     /// the Java version, eligible getters are public, nonstatic methods
     /// starting with "get" or "is" (either word followed by a character
     /// other than a basic digit or lowercase letter, that is, other than
@@ -2797,32 +2797,32 @@ namespace PeterO.Cbor {
     /// cref='PeterO.Cbor.PODOptions'/> documentation. Note that for
     /// security reasons, certain types are not supported even if they
     /// contain eligible getters.</item>
-    /// </list>
-    /// <para><b>REMARK:</b>
-    /// .NET
+    ///  </list>
+    ///  <para><b>REMARK:</b>
+    ///  .NET
     /// enumeration ( <c>Enum</c>
-    /// ) constants could also have been
+    ///  ) constants could also have been
     /// converted to text strings with <c>ToString()</c>
-    /// , but that method
+    ///  , but that method
     /// will return multiple names if the specified Enum object is a
     /// combination of Enum objects (for example if the object is
     /// <c>FileAccess.Read | FileAccess.Write</c>
-    /// ). More generally, if
+    ///  ). More generally, if
     /// Enums are converted to text strings, constants from Enum types with
     /// the <c>Flags</c>
-    /// attribute, and constants from the same Enum type
+    ///  attribute, and constants from the same Enum type
     /// that share an underlying value, should not be passed to this
     /// method.</para>
-    /// </summary>
+    ///  </summary>
     /// <param name='obj'>An arbitrary object to convert to a CBOR object.
     /// <para><b>NOTE:</b>
-    /// For security reasons, whenever possible, an
+    ///  For security reasons, whenever possible, an
     /// application should not base this parameter on user input or other
     /// externally supplied data, and whenever possible, the application
     /// should limit this parameter's inputs to types specially handled by
     /// this method (such as <c>int</c>
-    /// or <c>String</c>
-    /// ) and/or to
+    ///  or <c>String</c>
+    ///  ) and/or to
     /// plain-old-data types (POCO or POJO types) within the control of the
     /// application. If the plain-old-data type references other data
     /// types, those types should likewise meet either criterion given
@@ -4423,13 +4423,13 @@ namespace PeterO.Cbor {
     /// throw ArgumentNullException on a null reference, but now converts
     /// the null reference to CBORObject.Null, for convenience with the
     /// Object overload of this method).</para>
-    /// <para>NOTE: This method
+    ///  <para>NOTE: This method
     /// can't be used to add a tag to an existing CBOR object. To create a
     /// CBOR object with a given tag, call the
     /// <c>CBORObject.FromCBORObjectAndTag</c>
-    /// method and pass the CBOR
+    ///  method and pass the CBOR
     /// object and the desired tag number to that method.</para>
-    /// </summary>
+    ///  </summary>
     /// <param name='obj'>The parameter <paramref name='obj'/> is a CBOR
     /// object.</param>
     /// <returns>This instance.</returns>
@@ -4442,7 +4442,7 @@ namespace PeterO.Cbor {
     /// <code>CBORObject obj = CBORObject.NewArray() .Add(CBORObject.False)
     /// .Add(CBORObject.FromObject(5)) .Add(CBORObject.FromObject("text
     /// string")) .Add(CBORObject.FromCBORObjectAndTag(9999, 1));</code>
-    /// .
+    ///  .
     /// </example>
     public CBORObject Add(CBORObject obj) {
       if (this.Type == CBORType.Array) {
@@ -4455,12 +4455,12 @@ namespace PeterO.Cbor {
 
     /// <summary><para>Converts an object to a CBOR object and adds it to
     /// the end of this array.</para>
-    /// <para>NOTE: This method can't be used
+    ///  <para>NOTE: This method can't be used
     /// to add a tag to an existing CBOR object. To create a CBOR object
     /// with a given tag, call the <c>CBORObject.FromCBORObjectAndTag</c>
     /// method and pass the CBOR object and the desired tag number to that
     /// method.</para>
-    /// </summary>
+    ///  </summary>
     /// <param name='obj'>A CBOR object (or an object convertible to a CBOR
     /// object) to add to this CBOR array.</param>
     /// <returns>This instance.</returns>
@@ -4474,7 +4474,7 @@ namespace PeterO.Cbor {
     /// Note the chaining behavior made possible by this method.</para>
     /// <code>CBORObject obj = CBORObject.NewArray() .Add(CBORObject.False) .Add(5)
     /// .Add("text string") .Add(CBORObject.FromCBORObjectAndTag(9999, 1));</code>
-    /// .
+    ///  .
     /// </example>
     [RequiresUnreferencedCode("Do not use in AOT or reflection-free contexts.")]
     public CBORObject Add(object obj) {
@@ -4528,7 +4528,7 @@ namespace PeterO.Cbor {
     /// if (obj.CanValueFitInInt32()) { /* Not an Int32;
     /// handle the error */ Console.WriteLine("Not a 32-bit integer."); } else {
     /// Console.WriteLine("The value is " + obj.AsInt32Value()); }</code>
-    /// .
+    ///  .
     /// </example>
     public int AsInt32Value() {
       switch (this.ItemType) {
@@ -4564,7 +4564,7 @@ namespace PeterO.Cbor {
     /// &#x2f;&#x2a; Not an Int64; handle the error&#x2a;&#x2f;
     /// Console.WriteLine("Not a 64-bit integer."); } else {
     /// Console.WriteLine("The value is " + obj.AsInt64Value()); }</code>
-    /// .
+    ///  .
     /// </example>
     public long AsInt64Value() {
       switch (this.ItemType) {
@@ -4708,7 +4708,7 @@ namespace PeterO.Cbor {
     /// &#x2f;&#x2a; Not an Int32; handle the error &#x2a;&#x2f;
     /// Console.WriteLine("Not a 32-bit integer."); } else {
     /// Console.WriteLine("The value is " + obj.AsInt32()); }</code>
-    /// .
+    ///  .
     /// </example>
     public int AsInt32() {
       return this.AsInt32(Int32.MinValue, Int32.MaxValue);
@@ -5886,7 +5886,7 @@ namespace PeterO.Cbor {
     }
 
     /// <summary>
-    /// Converts this object to a text string in JavaScript
+    ///  Converts this object to a text string in JavaScript
     /// Object Notation (JSON) format, using the specified
     /// options to control the encoding process. This function
     /// works not only with arrays and maps, but also integers,
@@ -5895,59 +5895,59 @@ namespace PeterO.Cbor {
     /// <list type=''><item>If this object contains maps with nonstring
     /// keys, the keys are converted to JSON strings before writing the map
     /// as a JSON string.</item>
-    /// <item>If this object represents a number
+    ///  <item>If this object represents a number
     /// (the IsNumber property, or isNumber() method in Java, returns
     /// true), then it is written out as a number.</item>
-    /// <item>If the CBOR
+    ///  <item>If the CBOR
     /// object contains CBOR maps, or is a CBOR map itself, the order in
     /// which the keys to the map are written out to the JSON string is
     /// undefined unless the map was created using the NewOrderedMap
     /// method. Map keys other than untagged text strings are converted to
     /// JSON strings before writing them out (for example,
     /// <c>22("Test")</c>
-    /// is converted to <c>"Test"</c>
-    /// and <c>true</c>
-    /// is
+    ///  is converted to <c>"Test"</c>
+    ///  and <c>true</c>
+    ///  is
     /// converted to <c>"true"</c>
-    /// ). After such conversion, if two or more
+    ///  ). After such conversion, if two or more
     /// keys for the same map are identical, this method throws a
     /// CBORException.</item>
-    /// <item>If a number in the form of an
+    ///  <item>If a number in the form of an
     /// arbitrary-precision binary floating-point number has a very high
     /// binary exponent, it will be converted to a double before being
     /// converted to a JSON string. (The resulting double could overflow to
     /// infinity, in which case the arbitrary-precision binary
     /// floating-point number is converted to null.)</item>
-    /// <item>The
+    ///  <item>The
     /// string will not begin with a byte-order mark (U+FEFF); RFC 8259
     /// (the JSON specification) forbids placing a byte-order mark at the
     /// beginning of a JSON string.</item>
-    /// <item>Byte strings are converted
+    ///  <item>Byte strings are converted
     /// to Base64 URL without whitespace or padding by default (see section
     /// 3.4.5.3 of RFC 8949). A byte string will instead be converted to
     /// traditional base64 without whitespace and with padding if it has
     /// tag 22, or base16 for tag 23. (To create a CBOR object with a given
     /// tag, call the <c>CBORObject.FromCBORObjectAndTag</c>
-    /// method and
+    ///  method and
     /// pass the CBOR object and the desired tag number to that
     /// method.)</item>
-    /// <item>Rational numbers will be converted to their
+    ///  <item>Rational numbers will be converted to their
     /// exact form, if possible, otherwise to a high-precision
     /// approximation. (The resulting approximation could overflow to
     /// infinity, in which case the rational number is converted to
     /// null.)</item>
-    /// <item>Simple values other than true and false will be
+    ///  <item>Simple values other than true and false will be
     /// converted to null. (This doesn't include floating-point
     /// numbers.)</item>
-    /// <item>Infinity and not-a-number will be converted
+    ///  <item>Infinity and not-a-number will be converted
     /// to null.</item>
-    /// </list>
+    ///  </list>
     /// <para><b>Warning:</b>
-    /// In general, if this CBOR object contains
+    ///  In general, if this CBOR object contains
     /// integer map keys or uses other features not available in JSON, and
     /// the application converts this CBOR object to JSON and back to CBOR,
     /// the application <i>should not</i>
-    /// expect the new CBOR object to be
+    ///  expect the new CBOR object to be
     /// exactly the same as the original. This is because the conversion in
     /// many cases may have to convert unsupported features in JSON to
     /// supported features which correspond to a different feature in CBOR
@@ -5973,7 +5973,7 @@ namespace PeterO.Cbor {
     /// builder.Append(CBORObject.FromObject(keyString) .ToJSONString())
     /// .Append(":").Append(mapObj[key].ToJSONString()); first=false; } } return
     /// builder.Append("}").ToString(); }</code>
-    /// .
+    ///  .
     /// </summary>
     /// <param name='options'>Specifies options to control writing the CBOR
     /// object to JSON.</param>
@@ -6082,9 +6082,9 @@ namespace PeterO.Cbor {
     /// </code>
     /// <para>The following example (originally written in C# for the.NET
     /// version) shows how to use the <c>LimitedMemoryStream</c>
-    /// class
+    ///  class
     /// (implemented in <i>LimitedMemoryStream.cs</i>
-    /// in the peteroupc/CBOR
+    ///  in the peteroupc/CBOR
     /// open-source repository) to limit the size of supported JSON
     /// serializations of CBOR objects.</para>
     /// <code>
@@ -6097,9 +6097,9 @@ namespace PeterO.Cbor {
     /// </code>
     /// <para>The following example (written in Java for the Java version)
     /// shows how to use a subclass of <c>OutputStream</c>
-    /// together with a
+    ///  together with a
     /// <c>ByteArrayOutputStream</c>
-    /// to limit the size of supported JSON
+    ///  to limit the size of supported JSON
     /// serializations of CBOR objects.</para>
     /// <code>
     /// &#x2f;&#x2a; maximum supported JSON size in bytes&#x2a;&#x2f;
@@ -6577,7 +6577,7 @@ namespace PeterO.Cbor {
     /// <code>string str = "hello world"; byte[] bytes =
     /// DataUtilities.GetUtf8Bytes(str, true); CBORObject.WriteValue(stream, 4,
     /// bytes.Length); stream.Write(bytes, 0, bytes.Length);</code>
-    /// .
+    ///  .
     /// </example>
     public static int WriteValue(
       Stream outputStream,
@@ -6774,9 +6774,9 @@ namespace PeterO.Cbor {
     /// outputStream.WriteByte((byte)0xff); }</code>
     /// <para>The following example (originally written in C# for the.NET
     /// version) shows how to use the <c>LimitedMemoryStream</c>
-    /// class
+    ///  class
     /// (implemented in <i>LimitedMemoryStream.cs</i>
-    /// in the peteroupc/CBOR
+    ///  in the peteroupc/CBOR
     /// open-source repository) to limit the size of supported CBOR
     /// serializations.</para>
     /// <code>
@@ -6789,9 +6789,9 @@ namespace PeterO.Cbor {
     /// </code>
     /// <para>The following example (written in Java for the Java version)
     /// shows how to use a subclass of <c>OutputStream</c>
-    /// together with a
+    ///  together with a
     /// <c>ByteArrayOutputStream</c>
-    /// to limit the size of supported CBOR
+    ///  to limit the size of supported CBOR
     /// serializations.</para>
     /// <code>
     /// &#x2f;&#x2a; maximum supported CBOR size in bytes&#x2a;&#x2f;
